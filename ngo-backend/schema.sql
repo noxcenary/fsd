@@ -9,6 +9,7 @@ create table ngos (
   role text not null default 'ngo',
   status text not null default 'pending'
 );
+
 create table resources (
   id serial primary key,
   owner_id int not null references ngos(id),
@@ -20,7 +21,32 @@ create table resources (
   status text not null default 'available',
   claimed_by int references ngos(id)
 );
+
+create table needs (
+  id serial primary key,
+  ngo_id int references ngos(id),
+  ngo_name text not null,
+  item text not null,
+  category text not null,
+  quantity int,
+  urgency text not null default 'medium',
+  city text,
+  source_url text,
+  is_demo boolean not null default false,
+  status text not null default 'open'
+);
+
+create table documents (
+  id serial primary key,
+  ngo_id int not null references ngos(id),
+  doc_type text not null,
+  filename text not null,
+  content bytea not null,
+  uploaded_at timestamptz default now(),
+  unique (ngo_id, doc_type)
+);
+
 alter table ngos enable row level security;
 alter table resources enable row level security;
-alter table needs add column ngo_id int references ngos(id);
-alter table needs add column status text not null default 'open';
+alter table needs enable row level security;
+alter table documents enable row level security;
