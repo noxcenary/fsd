@@ -1,0 +1,46 @@
+for backend:
+
+Open terminal and run:
+ 
+cd ngo-backend
+python -m venv venv
+source venv/Scripts/activate   
+pip install -r requirements.txt
+
+Rename .env.example to .env. Ask for its text from us cuz we already have a supabase database set up (or i may have sent it on the group already)
+
+
+Finally, run 
+
+uvicorn main:app --reload
+
+
+
+
+
+
+
+
+for frontend:
+
+Open new terminal and run:
+
+cd ngo-frontend       
+npm install
+
+
+rename .env.local.example to .env.local
+
+
+Finally, run
+
+npm run dev
+
+
+
+For Database:
+
+Make a supabase account and ask shiv to invite you as a member to her team. You'll be able to see the db changes and state live. Feel free to make ur own using ngo-frontend/schema.sql if you want
+
+
+
