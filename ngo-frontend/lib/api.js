@@ -1,4 +1,7 @@
-export const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+// In production (Vercel Services) this stays empty and the browser calls the
+// same-origin /api bridge, which proxies to the private FastAPI service.
+// For local development set NEXT_PUBLIC_API_URL=http://localhost:8000.
+export const API = process.env.NEXT_PUBLIC_API_URL || "/api";
 
 export function getToken() {
   if (typeof window === "undefined") return null;

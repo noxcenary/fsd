@@ -27,30 +27,35 @@ export default function NewRequest() {
   if (loading || !me) return <p>Loading...</p>;
 
   return (
-    <div>
+    <div className="auth-page">
       <h1>Post a request</h1>
+      <p className="auth-sub">Tell verified NGOs what your team is short of.</p>
+
       <form onSubmit={submit}>
-        <p>
-          <input placeholder="Item (min 2 chars)" value={f.item} onChange={set("item")} minLength={2} required />
-        </p>
-        <p>
+        <label className="field">
+          <span>Item</span>
+          <input placeholder="e.g. Rice, blankets, insulin" value={f.item} onChange={set("item")} minLength={2} required />
+        </label>
+        <label className="field">
+          <span>Category</span>
           <select value={f.category} onChange={set("category")}>
             {CATEGORIES.map((c) => (
               <option key={c}>{c}</option>
             ))}
           </select>
-        </p>
-        <p>
-          Quantity: <input type="number" min="1" value={f.quantity} onChange={set("quantity")} required />
-        </p>
-        <p>
-          Urgency:{" "}
+        </label>
+        <label className="field">
+          <span>Quantity</span>
+          <input type="number" min="1" value={f.quantity} onChange={set("quantity")} required />
+        </label>
+        <label className="field">
+          <span>Urgency</span>
           <select value={f.urgency} onChange={set("urgency")}>
             <option>low</option>
             <option>medium</option>
             <option>high</option>
           </select>
-        </p>
+        </label>
         {error && <p className="error">{error}</p>}
         <button>Post request</button>
       </form>

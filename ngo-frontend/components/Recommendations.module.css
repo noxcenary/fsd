@@ -1,0 +1,192 @@
+/* Styles for the recommendation cards. Colours come from the design tokens in
+   app/globals.css, so light and dark themes both work. */
+
+.list {
+  list-style: none;
+  margin: 16px 0 24px;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.card {
+  margin: 0;
+  padding: 18px 20px;
+  border: 1px solid var(--border-soft);
+  border-left: 4px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+}
+.strong {
+  border-left-color: var(--good);
+}
+.good {
+  border-left-color: var(--primary);
+}
+.possible {
+  border-left-color: var(--warn);
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.title {
+  margin: 0 0 6px;
+  font-size: 1.0625rem;
+  overflow-wrap: anywhere;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin: 0;
+  max-width: none;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.score {
+  flex: none;
+  text-align: right;
+}
+.score strong {
+  display: block;
+  font-size: 1.5rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.score span {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.strong .score strong {
+  color: var(--good);
+}
+.good .score strong {
+  color: var(--primary);
+}
+.possible .score strong {
+  color: var(--warn);
+}
+
+.ai {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  max-width: none;
+  border-radius: 10px;
+  background: var(--primary-soft);
+  color: var(--text);
+  font-size: 0.875rem;
+}
+.aiTag {
+  flex: none;
+  color: var(--primary);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.reasons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.reasons li {
+  margin: 0;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.actions {
+  margin-top: 14px;
+}
+
+.status {
+  margin: 0 0 4px;
+  max-width: none;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+/* Dashboard picks */
+.picks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 14px;
+  margin: 8px 0 24px;
+}
+.pickGroup {
+  padding: 16px 18px;
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+}
+.pickHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.pickHead strong {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.pickSub {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+.pickHead a {
+  flex: none;
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+.pickList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pickList li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding: 8px 0;
+  border-top: 1px solid var(--border-soft);
+  font-size: 0.875rem;
+}
+.pickList span {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+.pickScore {
+  flex: none;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .head {
+    flex-direction: column-reverse;
+  }
+  .score {
+    text-align: left;
+  }
+}

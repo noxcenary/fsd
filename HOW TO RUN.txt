@@ -1,46 +1,95 @@
-for backend:
+NGO ReSource - how to run
+=========================
 
-Open terminal and run:
- 
-cd ngo-backend
-python -m venv venv
-source venv/Scripts/activate   
-pip install -r requirements.txt
+Everything is wired for one Vercel project (Next.js + FastAPI). Full deployment
+instructions are in DEPLOYMENT.md.
 
-Rename .env.example to .env. Ask for its text from us cuz we already have a supabase database set up (or i may have sent it on the group already)
+--------------------------------------------------
+1. Backend (FastAPI) - local
+--------------------------------------------------
 
+Open a terminal and run:
 
-Finally, run 
+  cd ngo-backend
+  python -m venv .venv
 
-uvicorn main:app --reload
+  # macOS / Linux
+  source .venv/bin/activate
+  # Windows PowerShell
+  # .venv\Scripts\Activate.ps1
 
+  pip install -r requirements.txt
 
+The database credentials are already in ngo-backend/.env (gitignored).
+If you clone the repo fresh, copy .env.example to .env and fill it in.
+Apply the schema and create the bootstrap admin once:
 
+  python -m scripts.init_db
 
+Finally, run:
 
+  uvicorn main:app --reload --port 8000
 
+Check it: http://localhost:8000/health should return
+{"status":"ok","database":"connected"}
 
+--------------------------------------------------
+2. Frontend (Next.js) - local
+--------------------------------------------------
 
-for frontend:
+Open a second terminal and run:
 
-Open new terminal and run:
+  cd ngo-frontend
+  npm install
 
-cd ngo-frontend       
-npm install
+Rename env.local.example to .env.local (already created in this checkout).
+It must contain:
 
+  NEXT_PUBLIC_API_URL=http://localhost:8000
 
-rename .env.local.example to .env.local
+Finally, run:
 
+  npm run dev
 
-Finally, run
+Open http://localhost:3000
 
-npm run dev
+Production build check:
 
+  npm run build
 
+The "Ask ReSource" chat widget works with no setup: without an AI key it
+answers from the curated FAQ in ngo-frontend/lib/faq.js. To use a real model
+locally, paste a free Vercel AI Gateway key into .env.local as AI_API_KEY.
+On Vercel no key is needed at all (OIDC). See DEPLOYMENT.md section 8.
 
-For Database:
+--------------------------------------------------
+3. Run both together like Vercel
+--------------------------------------------------
 
-Make a supabase account and ask shiv to invite you as a member to her team. You'll be able to see the db changes and state live. Feel free to make ur own using ngo-frontend/schema.sql if you want
+From the repository root:
 
+  npm i -g vercel
+  vercel link
+  vercel dev
 
+This starts Next.js and FastAPI together and injects BACKEND_URL, exactly like
+production. Do not set NEXT_PUBLIC_API_URL in the Vercel project.
 
+--------------------------------------------------
+4. Deploy
+--------------------------------------------------
+
+Push to GitHub, import the repository in Vercel, keep the Root Directory at the
+repository root, and let Vercel use the Services framework. Add DATABASE_URL and
+JWT_SECRET in Project Settings -> Environment Variables.
+
+See DEPLOYMENT.md for the complete checklist.
+
+--------------------------------------------------
+Database
+--------------------------------------------------
+
+Supabase project, Postgres with SSL. The API connects through the pooler host.
+The schema lives in ngo-backend/schema.sql and is safe to re-run.
+The bootstrap admin account is controlled by ADMIN_EMAIL / ADMIN_PASSWORD in
+ngo-backend/.env; run `python -m scripts.init_db` after changing them.

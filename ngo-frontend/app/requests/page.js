@@ -20,18 +20,20 @@ export default function RequestsPage() {
   return (
     <div>
       <h1>Open requests</h1>
-      <label>
-        Category:{" "}
-        <select value={category} onChange={(e) => setCategory(e.target.value)}>
-          {CATEGORIES.map((c) => (
-            <option key={c} value={c}>
-              {c || "All"}
-            </option>
-          ))}
-        </select>
-      </label>
+      <p className="auth-sub">Requests posted by verified NGOs. Filter by category to find a match.</p>
+      <div className="filter-bar">
+        <label>
+          Category
+          <select value={category} onChange={(e) => setCategory(e.target.value)}>
+            {CATEGORIES.map((c) => (
+              <option key={c} value={c}>
+                {c || "All categories"}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
       {error && <p className="error">{error}</p>}
-      <div style={{ height: 20 }} />
       <RequestsTable requests={requests} />
     </div>
   );

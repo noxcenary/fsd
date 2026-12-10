@@ -19,19 +19,21 @@ export default function NeedsPage() {
 
   return (
     <div>
-      <h1>Open Needs</h1>
-      <label>
-        Category:{" "}
-        <select value={category} onChange={(e) => setCategory(e.target.value)}>
-          {CATEGORIES.map((c) => (
-            <option key={c} value={c}>
-              {c || "All"}
-            </option>
-          ))}
-        </select>
-      </label>
+      <h1>Open needs</h1>
+      <p className="auth-sub">Requests posted by verified NGOs. Filter by category to find what you can supply.</p>
+      <div className="filter-bar">
+        <label>
+          Category
+          <select value={category} onChange={(e) => setCategory(e.target.value)}>
+            {CATEGORIES.map((c) => (
+              <option key={c} value={c}>
+                {c || "All categories"}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
       {error && <p className="error">{error}</p>}
-      <div style={{ height: 20 }} />
       <NeedsTable needs={needs} />
     </div>
   );

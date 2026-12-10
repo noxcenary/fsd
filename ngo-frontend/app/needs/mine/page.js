@@ -32,10 +32,10 @@ export default function MyNeeds() {
 
   return (
     <div>
-      <h1>My Needs</h1>
-      <p>
-        <Link href="/needs/new">+ Post a need</Link>
-      </p>
+      <div className="section-head">
+        <h1>My needs</h1>
+        <Link href="/needs/new" className="btn">Post a need</Link>
+      </div>
       {error && <p className="error">{error}</p>}
       <NeedsTable
         needs={needs}

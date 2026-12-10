@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from "react";
 import { api } from "@/lib/api";
 import { useMe } from "@/lib/auth";
 import ResourcesTable from "@/components/ResourcesTable";
+import TopPicks from "@/components/TopPicks";
 
 export default function Dashboard() {
   const { me, loading } = useMe("approved");
@@ -35,8 +36,10 @@ export default function Dashboard() {
   return (
     <div>
       <h1>Dashboard</h1>
-      <p>Welcome, {me.name} ({me.city})</p>
+      <p className="auth-sub">Welcome, {me.name} · {me.city}</p>
       {error && <p className="error">{error}</p>}
+
+      <TopPicks />
 
       <h2>Resources I offered</h2>
       <ResourcesTable resources={offered} />

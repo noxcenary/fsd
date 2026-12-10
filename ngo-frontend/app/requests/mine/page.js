@@ -32,10 +32,10 @@ export default function MyRequests() {
 
   return (
     <div>
-      <h1>My requests</h1>
-      <p>
-        <Link href="/requests/new">+ Post a request</Link>
-      </p>
+      <div className="section-head">
+        <h1>My requests</h1>
+        <Link href="/requests/new" className="btn">Post a request</Link>
+      </div>
       {error && <p className="error">{error}</p>}
       <RequestsTable
         requests={requests}

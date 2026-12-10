@@ -36,33 +36,42 @@ export default function NewResource() {
   if (loading || !me) return <p>Loading...</p>;
 
   return (
-    <div>
-      <h1>Offer a Resource</h1>
+    <div className="auth-page">
+      <h1>Offer a resource</h1>
+      <p className="auth-sub">List surplus supplies so nearby NGOs can claim them.</p>
+
       <form onSubmit={submit}>
-        <p>
-          <input placeholder="Title" value={f.title} onChange={set("title")} required />
-        </p>
-        <p>
+        <label className="field">
+          <span>Title</span>
+          <input placeholder="e.g. 50 kg rice" value={f.title} onChange={set("title")} required />
+        </label>
+        <label className="field">
+          <span>Category</span>
           <select value={f.category} onChange={set("category")}>
             {CATEGORIES.map((c) => (
               <option key={c}>{c}</option>
             ))}
           </select>
-        </p>
-        <p>
-          Quantity: <input type="number" min="1" value={f.quantity} onChange={set("quantity")} required />
-        </p>
-        <p>
+        </label>
+        <label className="field">
+          <span>Quantity</span>
+          <input type="number" min="1" value={f.quantity} onChange={set("quantity")} required />
+        </label>
+        <label className="field">
+          <span>Pickup location</span>
           <input
-            placeholder="Pickup location (city)"
+            placeholder="City or address"
             value={f.pickup_location}
             onChange={set("pickup_location")}
             required
           />
-        </p>
-        <p>
-          Expiry date (optional): <input type="date" value={f.expiry_date} onChange={set("expiry_date")} />
-        </p>
+        </label>
+        <label className="field">
+          <span>
+            Expiry date <small>(optional)</small>
+          </span>
+          <input type="date" value={f.expiry_date} onChange={set("expiry_date")} />
+        </label>
         {error && <p className="error">{error}</p>}
         <button>Offer resource</button>
       </form>
