@@ -35,10 +35,11 @@ export default function Resources() {
 
   return (
     <div>
-      <h1>Available Resources</h1>
-      <p>
-        <Link href="/resources/new">+ Offer a resource</Link>
-      </p>
+      <div className="section-head">
+        <h1>Available resources</h1>
+        <Link href="/resources/new" className="btn">Offer a resource</Link>
+      </div>
+      <p className="auth-sub">Surplus supplies offered by verified NGOs. Claim what your organisation needs.</p>
       {msg && <p className="success">{msg}</p>}
       {error && <p className="error">{error}</p>}
       <ResourcesTable

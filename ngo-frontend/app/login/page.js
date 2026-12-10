@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { api, setToken } from "@/lib/api";
 
 export default function Login() {
@@ -32,24 +33,40 @@ export default function Login() {
   }
 
   return (
-    <div>
-      <h1>Login</h1>
+    <div className="auth-page">
+      <h1>Welcome back</h1>
+      <p className="auth-sub">Sign in to continue to NGO ReSource.</p>
+
       <form onSubmit={submit}>
-        <p>
-          <input type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} required />
-        </p>
-        <p>
+        <label className="field">
+          <span>Email</span>
           <input
-            type="password"
-            placeholder="Password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
+            type="email"
+            placeholder="name@organisation.org"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            autoComplete="email"
             required
           />
-        </p>
+        </label>
+        <label className="field">
+          <span>Password</span>
+          <input
+            type="password"
+            placeholder="Enter your password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            autoComplete="current-password"
+            required
+          />
+        </label>
         {error && <p className="error">{error}</p>}
-        <button disabled={busy}>{busy ? "Logging in..." : "Login"}</button>
+        <button disabled={busy}>{busy ? "Signing in..." : "Sign in"}</button>
       </form>
+
+      <p className="auth-alt">
+        New to NGO ReSource? <Link href="/register">Create an account</Link>
+      </p>
     </div>
   );
 }

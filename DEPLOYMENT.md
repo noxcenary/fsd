@@ -150,3 +150,28 @@ allows `http://localhost:3000` through CORS.
 - Do not expose the Python service publicly; it is intentionally private
   behind the service binding.
 - Set a strong `ADMIN_PASSWORD`; the app currently has no password reset flow.
+
+## 8. Optional: Ask ReSource assistant
+
+The floating chat widget posts to `ngo-frontend/app/api/chat/route.js`. Every
+key stays server-side — never prefix these with `NEXT_PUBLIC_`.
+
+| Variable      | Required | Value |
+| ------------- | -------- | ----- |
+| `AI_MODEL`    | No       | Gateway model id (default `nvidia/nemotron-3.5-lightning-free`) |
+| `AI_BASE_URL` | No       | OpenAI-compatible base URL (default `https://ai-gateway.vercel.sh/v1`) |
+| `AI_API_KEY`  | No       | Only for non-Vercel hosting or local model replies |
+
+**On Vercel no key is needed.** The route reads the project's
+`x-vercel-oidc-token` header and sends it to the AI Gateway as the bearer
+credential, which uses your team's free AI Gateway credits and free-tier
+models. Leave `AI_API_KEY` unset in the project so OIDC is used.
+
+Locally, `AI_API_KEY` is empty by default and the widget answers from the
+curated FAQ in `ngo-frontend/lib/faq.js`. Paste a free AI Gateway key from the
+Vercel dashboard into `ngo-frontend/.env.local` to get live model replies in
+development.
+
+The route also falls back to those FAQ answers whenever the Gateway returns a
+rate limit or an error, so the widget never shows a dead end. Requests are
+capped at 20 messages per 10 minutes per IP, in memory per function instance.

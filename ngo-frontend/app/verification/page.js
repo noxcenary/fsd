@@ -13,13 +13,20 @@ const DOCS = [
   { type: "address", label: "Address proof", required: false },
   { type: "annual_report", label: "Annual report", required: false },
 ];
+const REQUIRED = DOCS.filter((d) => d.required);
 
 export default function Verification() {
   const router = useRouter();
   const { me, loading } = useMe("user");
   const [uploaded, setUploaded] = useState([]);
+  const [status, setStatus] = useState(null);
+  const [details, setDetails] = useState({ name: "", darpan_id: "", city: "" });
   const [msg, setMsg] = useState("");
   const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [saving, setSaving] = useState(false);
+
+  const currentStatus = status || me?.status;
 
   const refresh = useCallback(() => {
     api("/documents/mine").then(setUploaded).catch((e) => setError(e.message));
@@ -29,6 +36,7 @@ export default function Verification() {
     if (!me) return;
     if (me.role === "admin") return router.replace("/admin");
     if (me.status === "approved") return router.replace("/dashboard");
+    setDetails({ name: me.name || "", darpan_id: me.darpan_id || "", city: me.city || "" });
     refresh();
   }, [me, router, refresh]);
 
@@ -48,49 +56,161 @@ export default function Verification() {
     }
   }
 
+  async function saveDetails(e) {
+    e.preventDefault();
+    setMsg("");
+    setError("");
+    setSaving(true);
+    try {
+      const updated = await api("/me", {
+        method: "PATCH",
+        body: {
+          name: details.name.trim(),
+          darpan_id: details.darpan_id.trim() || null,
+          city: details.city.trim(),
+        },
+      });
+      setDetails({
+        name: updated.name || "",
+        darpan_id: updated.darpan_id || "",
+        city: updated.city || "",
+      });
+      setMsg("Details saved.");
+      window.dispatchEvent(new Event("me-updated"));
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function reapply() {
+    setMsg("");
+    setError("");
+    setBusy(true);
+    try {
+      const r = await api("/verification/reapply", { method: "POST" });
+      setStatus("pending");
+      setMsg(r.message);
+      window.dispatchEvent(new Event("me-updated"));
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
   if (loading || !me) return <p>Loading...</p>;
 
   const have = Object.fromEntries(uploaded.map((d) => [d.doc_type, d]));
+  const missingDocs = REQUIRED.filter((d) => !have[d.type]);
+  const darpanMissing = !details.darpan_id.trim();
+  const canReapply = !missingDocs.length && !darpanMissing;
+
+  const missingHint = darpanMissing
+    ? "Add your Darpan ID below before reapplying."
+    : `Upload ${missingDocs.map((d) => d.label.toLowerCase()).join(", ")} before reapplying.`;
 
   return (
     <div>
       <h1>Verification</h1>
       <p>
-        Status: <span className={`badge ${me.status}`}>{me.status}</span>
+        Status: <span className={`badge ${currentStatus}`}>{currentStatus}</span>
       </p>
-      {me.status === "pending" && <p>Your account is waiting for admin approval. Upload your documents below.</p>}
-      {me.status === "rejected" && (
-        <p className="error">Your application was rejected. Re-upload the documents and contact the admin.</p>
+
+      {currentStatus === "rejected" && (
+        <div className="callout callout-error">
+          <h2>Your application was rejected</h2>
+          <p>
+            Correct your details and documents below, then resubmit. You do not need to contact an admin — your
+            application goes straight back into the review queue.
+          </p>
+          <div className="actions-row">
+            <button onClick={reapply} disabled={busy || !canReapply}>
+              {busy ? "Resubmitting..." : "Reapply for verification"}
+            </button>
+            {!canReapply && <span className="hint">{missingHint}</span>}
+          </div>
+        </div>
+      )}
+
+      {currentStatus === "pending" && (
+        <p>Your account is waiting for admin approval. You can still update your details or documents below.</p>
       )}
 
       {msg && <p className="success">{msg}</p>}
       {error && <p className="error">{error}</p>}
 
-      <p>PDF files only, max 2 MB each.</p>
+      <h2>NGO details</h2>
+      <form className="details-form" onSubmit={saveDetails}>
+        <label className="field">
+          <span>NGO name</span>
+          <input
+            value={details.name}
+            onChange={(e) => setDetails({ ...details, name: e.target.value })}
+            minLength={2}
+            maxLength={120}
+            required
+          />
+        </label>
+        <div className="field-row">
+          <label className="field">
+            <span>
+              Darpan ID <small>(required for approval)</small>
+            </span>
+            <input
+              placeholder="e.g. DL/2024/0123456"
+              value={details.darpan_id}
+              onChange={(e) => setDetails({ ...details, darpan_id: e.target.value })}
+            />
+          </label>
+          <label className="field">
+            <span>City</span>
+            <input
+              placeholder="e.g. Delhi"
+              value={details.city}
+              onChange={(e) => setDetails({ ...details, city: e.target.value })}
+              minLength={2}
+              maxLength={80}
+              required
+            />
+          </label>
+        </div>
+        <button className="secondary" disabled={saving}>
+          {saving ? "Saving..." : "Save details"}
+        </button>
+      </form>
+
+      <h2>Documents</h2>
+      <p className="auth-sub">PDF files only, max 2 MB each. Replacing a file counts as an updated document.</p>
       <div className="table-wrap">
         <table>
-        <thead>
-          <tr>
-            <th>Document</th>
-            <th>Required</th>
-            <th>Uploaded</th>
-            <th>Upload / replace</th>
-          </tr>
-        </thead>
-        <tbody>
-          {DOCS.map((d) => (
-            <tr key={d.type}>
-              <td>{d.label}</td>
-              <td>{d.required ? "Yes" : "No"}</td>
-              <td>{have[d.type] ? `${have[d.type].filename} (${new Date(have[d.type].uploaded_at).toLocaleString()})` : "Not uploaded"}</td>
-              <td>
-                <input type="file" accept="application/pdf" onChange={(e) => upload(d.type, e.target.files[0])} />
-              </td>
+          <thead>
+            <tr>
+              <th>Document</th>
+              <th>Required</th>
+              <th>Uploaded</th>
+              <th>Upload / replace</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
-        </div>
+          </thead>
+          <tbody>
+            {DOCS.map((d) => (
+              <tr key={d.type}>
+                <td>{d.label}</td>
+                <td>{d.required ? "Yes" : "No"}</td>
+                <td>
+                  {have[d.type]
+                    ? `${have[d.type].filename} (${new Date(have[d.type].uploaded_at).toLocaleString()})`
+                    : "Not uploaded"}
+                </td>
+                <td>
+                  <input type="file" accept="application/pdf" onChange={(e) => upload(d.type, e.target.files[0])} />
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }

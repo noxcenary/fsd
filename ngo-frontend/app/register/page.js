@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { api } from "@/lib/api";
 
 export default function Register() {
@@ -37,44 +38,60 @@ export default function Register() {
   }
 
   return (
-    <div>
+    <div className="auth-page">
       <h1>Register your NGO</h1>
+      <p className="auth-sub">Create an account, then upload your documents for verification.</p>
+
       <form onSubmit={submit}>
-        <p>
-          <input placeholder="NGO name" value={f.name} onChange={set("name")} required />
-        </p>
-        <p>
-          <input type="email" placeholder="Email" value={f.email} onChange={set("email")} required />
-        </p>
-        <p>
+        <label className="field">
+          <span>NGO name</span>
+          <input placeholder="e.g. Asha Foundation" value={f.name} onChange={set("name")} required />
+        </label>
+        <label className="field">
+          <span>Email</span>
+          <input
+            type="email"
+            placeholder="name@organisation.org"
+            value={f.email}
+            onChange={set("email")}
+            autoComplete="email"
+            required
+          />
+        </label>
+        <label className="field">
+          <span>Password</span>
           <input
             type="password"
-            placeholder="Password (8-64 chars)"
+            placeholder="8–64 characters"
             value={f.password}
             onChange={set("password")}
+            autoComplete="new-password"
             minLength={8}
             maxLength={64}
             required
           />
-        </p>
-        <p>
-          <input
-            placeholder="Registration number"
-            value={f.registration_no}
-            onChange={set("registration_no")}
-            required
-          />
-        </p>
-        <p>
-          <input placeholder="Darpan ID" value={f.darpan_id} onChange={set("darpan_id")} />
-          <small> (required for approval)</small>
-        </p>
-        <p>
-          <input placeholder="City" value={f.city} onChange={set("city")} required />
-        </p>
+        </label>
+        <label className="field">
+          <span>Registration number</span>
+          <input placeholder="Official NGO registration number" value={f.registration_no} onChange={set("registration_no")} required />
+        </label>
+        <label className="field">
+          <span>
+            Darpan ID <small>(required for approval)</small>
+          </span>
+          <input placeholder="e.g. DL/2024/0123456" value={f.darpan_id} onChange={set("darpan_id")} />
+        </label>
+        <label className="field">
+          <span>City</span>
+          <input placeholder="e.g. Delhi" value={f.city} onChange={set("city")} required />
+        </label>
         {error && <p className="error">{error}</p>}
-        <button disabled={busy}>{busy ? "Registering..." : "Register"}</button>
+        <button disabled={busy}>{busy ? "Creating account..." : "Create account"}</button>
       </form>
+
+      <p className="auth-alt">
+        Already registered? <Link href="/login">Sign in</Link>
+      </p>
     </div>
   );
 }

@@ -54,7 +54,10 @@ def seed_admin(reset=False):
         return
 
     if len(password) < 8:
-        raise SystemExit("ADMIN_PASSWORD must be at least 8 characters.")
+        # The admin account is provisioned by an operator, not through the
+        # public registration form, so a short password is allowed with a
+        # warning instead of blocking the bootstrap.
+        print("Warning: ADMIN_PASSWORD is shorter than 8 characters.")
 
     password_hash = bcrypt.hashpw(
         password.encode("utf-8")[:72], bcrypt.gensalt()

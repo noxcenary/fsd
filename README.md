@@ -7,6 +7,10 @@ resources, post needs, and claim matching resources.
 - `ngo-backend/` — FastAPI + SQLAlchemy API backed by Supabase Postgres
 - `vercel.json` — deploys both as one Vercel Services project
 
+The frontend includes an **Ask ReSource** assistant. It runs on Vercel AI
+Gateway credits with no API key (OIDC), and falls back to curated FAQ answers
+when no credentials are available. See `DEPLOYMENT.md` section 8.
+
 ## Quick start
 
 See [`HOW TO RUN.txt`](./HOW TO RUN.txt) for local development and

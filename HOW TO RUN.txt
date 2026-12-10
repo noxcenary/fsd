@@ -57,6 +57,11 @@ Production build check:
 
   npm run build
 
+The "Ask ReSource" chat widget works with no setup: without an AI key it
+answers from the curated FAQ in ngo-frontend/lib/faq.js. To use a real model
+locally, paste a free Vercel AI Gateway key into .env.local as AI_API_KEY.
+On Vercel no key is needed at all (OIDC). See DEPLOYMENT.md section 8.
+
 --------------------------------------------------
 3. Run both together like Vercel
 --------------------------------------------------

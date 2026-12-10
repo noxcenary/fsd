@@ -51,32 +51,57 @@ export default function ReviewNgo() {
       <h1>Review NGO #{id}</h1>
 
       {ngo && (
-        <ul>
-          <li>Name: {ngo.name}</li>
-          <li>Email: {ngo.email}</li>
-          <li>Registration no: {ngo.registration_no}</li>
-          <li>Darpan ID: {ngo.darpan_id || "MISSING"}</li>
-          <li>City: {ngo.city}</li>
-        </ul>
+        <div className="ngo-card" style={{ maxWidth: 560 }}>
+          <h3>{ngo.name}</h3>
+          <dl>
+            <dt>Email</dt>
+            <dd>{ngo.email}</dd>
+            <dt>Registration no.</dt>
+            <dd>{ngo.registration_no}</dd>
+            <dt>Darpan ID</dt>
+            <dd>{ngo.darpan_id || <span className="missing">Missing</span>}</dd>
+            <dt>City</dt>
+            <dd>{ngo.city}</dd>
+          </dl>
+        </div>
       )}
 
       <h2>Documents</h2>
-      <p>Required: registration, pan, authorisation (and a Darpan ID).</p>
+      <p className="auth-sub">Required: registration, PAN and authorisation (plus a Darpan ID).</p>
       {!docs.length ? (
         <div className="empty">No documents uploaded.</div>
       ) : (
-        <ul>
-          {docs.map((d) => (
-            <li key={d.doc_type}>
-              {d.doc_type} - {d.filename} ({new Date(d.uploaded_at).toLocaleString()}){" "}
-              <button className="secondary" onClick={() => view(d.doc_type)}>View PDF</button>
-            </li>
-          ))}
-        </ul>
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Document</th>
+                <th>File</th>
+                <th>Uploaded</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {docs.map((d) => (
+                <tr key={d.doc_type}>
+                  <td>{d.doc_type}</td>
+                  <td>{d.filename}</td>
+                  <td>{new Date(d.uploaded_at).toLocaleString()}</td>
+                  <td>
+                    <button className="secondary" onClick={() => view(d.doc_type)}>View PDF</button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
 
       {error && <p className="error">{error}</p>}
-      <button onClick={() => decide(true)}>Approve</button> <button className="danger" onClick={() => decide(false)}>Reject</button>
+      <div className="actions-row">
+        <button onClick={() => decide(true)}>Approve</button>
+        <button className="danger" onClick={() => decide(false)}>Reject</button>
+      </div>
     </div>
   );
 }

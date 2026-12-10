@@ -35,7 +35,7 @@ export default function Dashboard() {
   return (
     <div>
       <h1>Dashboard</h1>
-      <p>Welcome, {me.name} ({me.city})</p>
+      <p className="auth-sub">Welcome, {me.name} · {me.city}</p>
       {error && <p className="error">{error}</p>}
 
       <h2>Resources I offered</h2>
