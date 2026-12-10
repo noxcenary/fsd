@@ -8,7 +8,7 @@ from sqlalchemy.exc import IntegrityError
 from database import query
 
 router = APIRouter()
-oauth2 = OAuth2PasswordBearer(tokenUrl="auth/login")
+oauth2 = OAuth2PasswordBearer(tokenUrl="/auth/login")
 SECRET = os.environ["JWT_SECRET"]
 
 class Register(BaseModel):
