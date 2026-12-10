@@ -6,7 +6,7 @@ from fastapi.responses import JSONResponse
 from sqlalchemy.exc import SQLAlchemyError
 
 import database  # loads .env first
-import auth, admin, resources, needs, documents
+import auth, admin, resources, needs, documents, recommendations
 
 app = FastAPI(title="NGO ReSource API", version="1.0.0")
 
@@ -53,5 +53,5 @@ def health():
     return {"status": "ok", "database": "connected"}
 
 
-for module in (auth, admin, resources, needs, documents):
+for module in (auth, admin, resources, needs, documents, recommendations):
     app.include_router(module.router)
