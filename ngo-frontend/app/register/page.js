@@ -12,6 +12,7 @@ export default function Register() {
     password: "",
     registration_no: "",
     darpan_id: "",
+    phone: "",
     city: "",
   });
   const [error, setError] = useState("");
@@ -26,7 +27,11 @@ export default function Register() {
     try {
       await api("/auth/register", {
         method: "POST",
-        body: { ...f, darpan_id: f.darpan_id.trim() || null },
+        body: {
+          ...f,
+          darpan_id: f.darpan_id.trim() || null,
+          phone: f.phone.trim() || null,
+        },
       });
       alert("Registered! Please log in and upload your documents.");
       router.push("/login");
@@ -80,6 +85,17 @@ export default function Register() {
             Darpan ID <small>(required for approval)</small>
           </span>
           <input placeholder="e.g. DL/2024/0123456" value={f.darpan_id} onChange={set("darpan_id")} />
+        </label>
+        <label className="field">
+          <span>Contact phone</span>
+          <input
+            type="tel"
+            placeholder="e.g. +91 98765 43210"
+            value={f.phone}
+            onChange={set("phone")}
+            maxLength={30}
+            required
+          />
         </label>
         <label className="field">
           <span>City</span>

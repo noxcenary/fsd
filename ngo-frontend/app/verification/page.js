@@ -20,7 +20,7 @@ export default function Verification() {
   const { me, loading } = useMe("user");
   const [uploaded, setUploaded] = useState([]);
   const [status, setStatus] = useState(null);
-  const [details, setDetails] = useState({ name: "", darpan_id: "", city: "" });
+  const [details, setDetails] = useState({ name: "", darpan_id: "", phone: "", city: "" });
   const [msg, setMsg] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -36,7 +36,12 @@ export default function Verification() {
     if (!me) return;
     if (me.role === "admin") return router.replace("/admin");
     if (me.status === "approved") return router.replace("/dashboard");
-    setDetails({ name: me.name || "", darpan_id: me.darpan_id || "", city: me.city || "" });
+    setDetails({
+      name: me.name || "",
+      darpan_id: me.darpan_id || "",
+      phone: me.phone || "",
+      city: me.city || "",
+    });
     refresh();
   }, [me, router, refresh]);
 
@@ -67,12 +72,14 @@ export default function Verification() {
         body: {
           name: details.name.trim(),
           darpan_id: details.darpan_id.trim() || null,
+          phone: details.phone.trim() || null,
           city: details.city.trim(),
         },
       });
       setDetails({
         name: updated.name || "",
         darpan_id: updated.darpan_id || "",
+        phone: updated.phone || "",
         city: updated.city || "",
       });
       setMsg("Details saved.");
@@ -155,13 +162,13 @@ export default function Verification() {
         </label>
         <div className="field-row">
           <label className="field">
-            <span>
-              Darpan ID <small>(required for approval)</small>
-            </span>
+            <span>Contact phone</span>
             <input
-              placeholder="e.g. DL/2024/0123456"
-              value={details.darpan_id}
-              onChange={(e) => setDetails({ ...details, darpan_id: e.target.value })}
+              type="tel"
+              placeholder="e.g. +91 98765 43210"
+              value={details.phone}
+              onChange={(e) => setDetails({ ...details, phone: e.target.value })}
+              maxLength={30}
             />
           </label>
           <label className="field">
@@ -176,6 +183,16 @@ export default function Verification() {
             />
           </label>
         </div>
+        <label className="field">
+          <span>
+            Darpan ID <small>(required for approval)</small>
+          </span>
+          <input
+            placeholder="e.g. DL/2024/0123456"
+            value={details.darpan_id}
+            onChange={(e) => setDetails({ ...details, darpan_id: e.target.value })}
+          />
+        </label>
         <button className="secondary" disabled={saving}>
           {saving ? "Saving..." : "Save details"}
         </button>

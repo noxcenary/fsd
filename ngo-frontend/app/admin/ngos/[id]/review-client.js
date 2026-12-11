@@ -56,6 +56,8 @@ export default function ReviewNgo() {
           <dl>
             <dt>Email</dt>
             <dd>{ngo.email}</dd>
+            <dt>Phone</dt>
+            <dd>{ngo.phone || <span className="muted">Not provided</span>}</dd>
             <dt>Registration no.</dt>
             <dd>{ngo.registration_no}</dd>
             <dt>Darpan ID</dt>

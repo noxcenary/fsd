@@ -9,6 +9,7 @@ create table if not exists ngos (
   password_hash text not null,
   registration_no text unique not null,
   darpan_id text,
+  phone text,
   city text not null,
   role text not null default 'ngo',
   status text not null default 'pending'
@@ -23,7 +24,9 @@ create table if not exists resources (
   pickup_location text not null,
   expiry_date date,
   status text not null default 'available',
-  claimed_by int references ngos(id)
+  claimed_by int references ngos(id),
+  owner_completed boolean not null default false,
+  claimer_completed boolean not null default false
 );
 
 create table if not exists needs (
@@ -57,6 +60,11 @@ create index if not exists needs_ngo_id_idx on needs (ngo_id);
 create index if not exists needs_status_idx on needs (status);
 create index if not exists needs_category_idx on needs (category);
 create index if not exists documents_ngo_id_idx on documents (ngo_id);
+
+-- Backfill new columns when applying schema.sql to an existing database.
+alter table ngos add column if not exists phone text;
+alter table resources add column if not exists owner_completed boolean not null default false;
+alter table resources add column if not exists claimer_completed boolean not null default false;
 
 -- The API connects as the database owner, so RLS does not block it. These
 -- settings prevent direct anon-key access if the Supabase project is ever

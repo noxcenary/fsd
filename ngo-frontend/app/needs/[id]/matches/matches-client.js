@@ -4,6 +4,7 @@ import { useParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { api, getToken } from "@/lib/api";
 import { useMe } from "@/lib/auth";
+import { formatContactSummary } from "@/components/ContactDetails";
 import RecommendationList from "@/components/RecommendationList";
 
 export default function Matches() {
@@ -70,8 +71,13 @@ export default function Matches() {
     setMsg("");
     setBusyId(rid);
     try {
-      await api(`/resources/${rid}/claim`, { method: "POST" });
-      setMsg("Claimed! Find it on your dashboard.");
+      const claimed = await api(`/resources/${rid}/claim`, { method: "POST" });
+      const contact = formatContactSummary(claimed?.owner_contact);
+      setMsg(
+        contact
+          ? `Claimed! Contact offerer: ${contact}. Your contact details were also shared with them on the dashboard.`
+          : "Claimed! Find it on your dashboard."
+      );
       setItems((current) => current.filter((item) => item.id !== rid));
     } catch (e) {
       setError(e.message);

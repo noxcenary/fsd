@@ -10,7 +10,7 @@ router = APIRouter(prefix="/admin", dependencies=[Depends(admin_only)])
 
 @router.get("/pending")
 def pending():
-    return query("select id,name,email,registration_no,darpan_id,city from ngos where status='pending'")
+    return query("select id,name,email,phone,registration_no,darpan_id,city from ngos where status='pending'")
 
 REQUIRED = {"registration", "pan", "authorisation"}
 

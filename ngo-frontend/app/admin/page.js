@@ -30,6 +30,8 @@ export default function Admin() {
                 <dl>
                   <dt>Email</dt>
                   <dd>{n.email}</dd>
+                  <dt>Phone</dt>
+                  <dd>{n.phone || <span className="muted">Not provided</span>}</dd>
                   <dt>Reg. no.</dt>
                   <dd>{n.registration_no}</dd>
                   <dt>Darpan ID</dt>

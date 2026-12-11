@@ -142,7 +142,7 @@ export const FAQ = [
     id: "claim",
     keywords: ["claim", "claimed", "take an item", "pick up", "pickup", "complete", "collected"],
     answer:
-      "On Browse resources, open an available item and click Claim. Arrange pickup with the NGO that owns it. After collecting the items, the claiming NGO clicks Complete so the resource stops showing as claimed.",
+      "On Browse resources, open an available item and click Claim. Both NGOs receive each other's contact details on the Dashboard to arrange pickup. Once handed over, both the offering and claiming NGOs click Mark complete so the resource is marked completed.",
     links: [{ label: "Browse resources", href: "/resources" }],
   },
   {
@@ -175,7 +175,7 @@ export const FAQ = [
     id: "close",
     keywords: ["close", "delete", "cancel", "remove request", "remove resource", "no longer needed"],
     answer:
-      "You can close an open request from My requests; it disappears from the public list. Resources are marked completed once the claiming NGO confirms pickup.",
+      "You can close an open request from My requests; it disappears from the public list. Claimed resources are marked completed once both the offering and claiming NGOs click Mark complete.",
     links: [{ label: "My requests", href: "/requests/mine" }],
   },
   {

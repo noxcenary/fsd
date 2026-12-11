@@ -1,4 +1,10 @@
-export default function ResourcesTable({ resources, extra, extraHeader = "Action" }) {
+export default function ResourcesTable({
+  resources,
+  extra,
+  extraHeader = "Action",
+  contactHeader,
+  renderContact,
+}) {
   if (!resources.length) return <div className="empty">Nothing here yet.</div>;
   return (
     <div className="table-wrap">
@@ -11,6 +17,7 @@ export default function ResourcesTable({ resources, extra, extraHeader = "Action
             <th>Pickup location</th>
             <th>Expiry</th>
             <th>Status</th>
+            {renderContact && <th>{contactHeader || "Contact"}</th>}
             {extra && <th>{extraHeader}</th>}
           </tr>
         </thead>
@@ -25,6 +32,7 @@ export default function ResourcesTable({ resources, extra, extraHeader = "Action
               <td>
                 <span className={`badge ${r.status}`}>{r.status}</span>
               </td>
+              {renderContact && <td>{renderContact(r)}</td>}
               {extra && <td>{extra(r)}</td>}
             </tr>
           ))}

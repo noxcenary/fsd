@@ -48,6 +48,7 @@ def _create_engine():
 
 
 engine = _create_engine()
+_schema_checked = False
 
 
 def query(sql, **params):
@@ -55,3 +56,40 @@ def query(sql, **params):
     with engine.begin() as conn:
         result = conn.execute(text(sql), params)
         return [dict(r) for r in result.mappings()] if result.returns_rows else []
+
+
+def ensure_schema_columns():
+    """Add new columns idempotently if running against an older database."""
+    global _schema_checked
+    if _schema_checked:
+        return
+
+    rows = query(
+        """
+        select table_name, column_name
+        from information_schema.columns
+        where table_schema = 'public'
+          and (
+            (table_name = 'ngos' and column_name = 'phone')
+            or (
+              table_name = 'resources'
+              and column_name in ('owner_completed', 'claimer_completed')
+            )
+          )
+        """
+    )
+    existing = {(row["table_name"], row["column_name"]) for row in rows}
+    if ("ngos", "phone") not in existing:
+        query("alter table ngos add column if not exists phone text")
+    if ("resources", "owner_completed") not in existing:
+        query(
+            "alter table resources add column if not exists owner_completed boolean not null default false"
+        )
+    if ("resources", "claimer_completed") not in existing:
+        query(
+            "alter table resources add column if not exists claimer_completed boolean not null default false"
+        )
+        query(
+            "update resources set owner_completed = true, claimer_completed = true where status = 'completed'"
+        )
+    _schema_checked = True

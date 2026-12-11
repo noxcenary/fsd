@@ -30,6 +30,14 @@ app.add_middleware(
 )
 
 
+@app.middleware("http")
+async def ensure_schema_middleware(request, call_next):
+    # Skip / and /health so readiness checks never block on schema inspection.
+    if request.url.path not in ("/", "/health"):
+        database.ensure_schema_columns()
+    return await call_next(request)
+
+
 @app.exception_handler(SQLAlchemyError)
 async def database_unavailable(_request, _exc):
     # Never leak connection strings or SQL to the browser.

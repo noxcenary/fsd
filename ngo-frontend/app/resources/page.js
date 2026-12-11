@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { api } from "@/lib/api";
 import { useMe } from "@/lib/auth";
+import { formatContactSummary } from "@/components/ContactDetails";
 import ResourcesTable from "@/components/ResourcesTable";
 
 export default function Resources() {
@@ -23,8 +24,13 @@ export default function Resources() {
     setError("");
     setMsg("");
     try {
-      await api(`/resources/${id}/claim`, { method: "POST" });
-      setMsg("Claimed! Find it on your dashboard.");
+      const claimed = await api(`/resources/${id}/claim`, { method: "POST" });
+      const contact = formatContactSummary(claimed?.owner_contact);
+      setMsg(
+        contact
+          ? `Claimed! Contact offerer: ${contact}. Your contact details were also shared with them on the dashboard.`
+          : "Claimed! Find it on your dashboard."
+      );
       load();
     } catch (e) {
       setError(e.message);
